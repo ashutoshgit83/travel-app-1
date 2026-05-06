@@ -1,0 +1,136 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    controllerName="travel.crud.controller.TravelDetail">
+
+    <Page id="travelDetailPage"
+        title="{i18n>travelDetails}"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        busy="{detailView>/busy}">
+
+        <headerContent>
+            <Button id="editBtn"
+                text="{i18n>edit}"
+                type="Emphasized"
+                icon="sap-icon://edit"
+                press=".onEdit"
+                visible="{= !${detailView>/editMode} }"/>
+            <Button id="saveBtn"
+                text="{i18n>save}"
+                type="Emphasized"
+                icon="sap-icon://save"
+                press=".onSave"
+                visible="{detailView>/editMode}"/>
+            <Button id="cancelBtn"
+                text="{i18n>cancel}"
+                type="Default"
+                press=".onCancelEdit"
+                visible="{detailView>/editMode}"/>
+            <Button id="deleteDetailBtn"
+                text="{i18n>delete}"
+                type="Reject"
+                icon="sap-icon://delete"
+                press=".onDelete"
+                visible="{= !${detailView>/editMode} }"/>
+        </headerContent>
+
+        <content>
+            <ObjectHeader
+                title="Travel {detailView>/travelId}"
+                number="{ path: 'TotalPrice', type: 'sap.ui.model.type.Float', formatOptions: { decimals: 2 } }"
+                numberUnit="{CurrencyCode}">
+                <statuses>
+                    <ObjectStatus
+                        text="{OverallStatusText}"
+                        state="{= ${OverallStatus} === 'A' ? 'Success' : ${OverallStatus} === 'X' ? 'Error' : 'Warning' }"/>
+                </statuses>
+            </ObjectHeader>
+
+            <IconTabBar id="iconTabBar" select=".onTabSelect">
+                <items>
+                    <IconTabFilter text="{i18n>generalInfo}" icon="sap-icon://hint" key="info">
+                        <f:SimpleForm id="generalForm"
+                            editable="{detailView>/editMode}"
+                            layout="ResponsiveGridLayout"
+                            labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+                            emptySpanXL="0" emptySpanL="0" emptySpanM="0"
+                            columnsXL="2" columnsL="2" columnsM="1" columnsS="1">
+
+                            <f:toolbar>
+                                <Toolbar><Title text="{i18n>generalInfo}" level="H4"/></Toolbar>
+                            </f:toolbar>
+
+                            <core:Title text="{i18n>travelInfo}"/>
+                            <Label text="{i18n>travelId}"/>
+                            <Text text="{TravelID}"/>
+
+                            <Label text="{i18n>agencyId}"/>
+                            <Input value="{AgencyID}" editable="{detailView>/editMode}"/>
+
+                            <Label text="{i18n>customer}" required="true"/>
+                            <Input value="{CustomerID}" editable="{detailView>/editMode}"/>
+
+                            <Label text="{i18n>description}"/>
+                            <Input value="{Description}" editable="{detailView>/editMode}"/>
+
+                            <core:Title text="{i18n>dateInfo}"/>
+                            <Label text="{i18n>beginDate}" required="true"/>
+                            <DatePicker
+                                value="{
+                                    path: 'BeginDate',
+                                    type: 'sap.ui.model.type.Date',
+                                    formatOptions: { style: 'medium', UTC: true }
+                                }"
+                                editable="{detailView>/editMode}"/>
+
+                            <Label text="{i18n>endDate}" required="true"/>
+                            <DatePicker
+                                value="{
+                                    path: 'EndDate',
+                                    type: 'sap.ui.model.type.Date',
+                                    formatOptions: { style: 'medium', UTC: true }
+                                }"
+                                editable="{detailView>/editMode}"/>
+
+                            <core:Title text="{i18n>financialInfo}"/>
+                            <Label text="{i18n>bookingFee}"/>
+                            <Input value="{BookingFee}" type="Number" editable="{detailView>/editMode}"/>
+
+                            <Label text="{i18n>totalPrice}"/>
+                            <Input value="{TotalPrice}" type="Number" editable="{detailView>/editMode}"/>
+
+                            <Label text="{i18n>currency}"/>
+                            <Input value="{CurrencyCode}" editable="{detailView>/editMode}" maxLength="3"/>
+
+                        </f:SimpleForm>
+                    </IconTabFilter>
+
+                    <IconTabFilter text="{i18n>actions}" icon="sap-icon://action" key="actions">
+                        <VBox class="sapUiMediumMargin">
+                            <Title text="{i18n>travelActions}" level="H4" class="sapUiSmallMarginBottom"/>
+                            <HBox class="sapUiSmallMarginBottom">
+                                <Button text="{i18n>acceptTravel}"
+                                    type="Accept"
+                                    icon="sap-icon://accept"
+                                    press=".onAcceptTravel"
+                                    class="sapUiSmallMarginEnd"/>
+                                <Button text="{i18n>rejectTravel}"
+                                    type="Reject"
+                                    icon="sap-icon://decline"
+                                    press=".onRejectTravel"
+                                    class="sapUiSmallMarginEnd"/>
+                                <Button text="{i18n>copyTravel}"
+                                    type="Default"
+                                    icon="sap-icon://copy"
+                                    press=".onCopyTravel"/>
+                            </HBox>
+                        </VBox>
+                    </IconTabFilter>
+                </items>
+            </IconTabBar>
+        </content>
+    </Page>
+</mvc:View>

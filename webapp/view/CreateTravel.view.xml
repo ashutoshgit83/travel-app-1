@@ -1,0 +1,105 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    controllerName="travel.crud.controller.CreateTravel">
+
+    <Page id="createTravelPage"
+        title="{i18n>createTravel}"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        busy="{createView>/busy}">
+
+        <headerContent>
+            <Button id="saveNewBtn"
+                text="{i18n>save}"
+                type="Emphasized"
+                icon="sap-icon://save"
+                press=".onSave"/>
+            <Button id="cancelNewBtn"
+                text="{i18n>cancel}"
+                press=".onCancel"/>
+        </headerContent>
+
+        <content>
+            <MessageStrip
+                text="{i18n>createHint}"
+                type="Information"
+                showIcon="true"
+                class="sapUiMediumMarginBottom sapUiSmallMarginTop sapUiSmallMarginBeginEnd"/>
+
+            <f:SimpleForm id="createForm"
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4" labelSpanL="4" labelSpanM="4" labelSpanS="12"
+                emptySpanXL="0" emptySpanL="0" emptySpanM="0"
+                columnsXL="2" columnsL="2" columnsM="1" columnsS="1"
+                class="sapUiSmallMarginBeginEnd">
+
+                <f:toolbar>
+                    <Toolbar><Title text="{i18n>newTravel}" level="H4"/></Toolbar>
+                </f:toolbar>
+
+                <core:Title text="{i18n>travelInfo}"/>
+
+                <Label text="{i18n>agencyId}"/>
+                <Input id="agencyInput"
+                    value="{createView>/agencyId}"
+                    placeholder="e.g. 70001"/>
+
+                <Label text="{i18n>customer}" required="true"/>
+                <Input id="customerInput"
+                    value="{createView>/customerId}"
+                    placeholder="e.g. 1"
+                    required="true"
+                    valueState="{= ${createView>/customerId} ? 'None' : 'Error' }"
+                    valueStateText="Customer ID is mandatory"/>
+
+                <Label text="{i18n>description}"/>
+                <Input id="descInput"
+                    value="{createView>/description}"
+                    placeholder="e.g. Business trip to Berlin"/>
+
+                <core:Title text="{i18n>dateInfo}"/>
+
+                <Label text="{i18n>beginDate}" required="true"/>
+                <DatePicker id="beginDatePicker"
+                    value="{createView>/beginDate}"
+                    valueFormat="yyyy-MM-dd"
+                    displayFormat="medium"
+                    valueState="{= ${createView>/beginDate} ? 'None' : 'Error' }"
+                    valueStateText="Begin Date is mandatory"/>
+
+                <Label text="{i18n>endDate}" required="true"/>
+                <DatePicker id="endDatePicker"
+                    value="{createView>/endDate}"
+                    valueFormat="yyyy-MM-dd"
+                    displayFormat="medium"
+                    valueState="{= ${createView>/endDate} ? 'None' : 'Error' }"
+                    valueStateText="End Date is mandatory"/>
+
+                <core:Title text="{i18n>financialInfo}"/>
+
+                <Label text="{i18n>bookingFee}"/>
+                <Input id="feeInput"
+                    value="{createView>/bookingFee}"
+                    type="Number"
+                    placeholder="0.00"/>
+
+                <Label text="{i18n>totalPrice}"/>
+                <Input id="priceInput"
+                    value="{createView>/totalPrice}"
+                    type="Number"
+                    placeholder="0.00"/>
+
+                <Label text="{i18n>currency}"/>
+                <Input id="currencyInput"
+                    value="{createView>/currencyCode}"
+                    maxLength="3"
+                    placeholder="USD"/>
+
+            </f:SimpleForm>
+        </content>
+    </Page>
+</mvc:View>

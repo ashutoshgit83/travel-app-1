@@ -1,0 +1,12 @@
+{
+  "name": "travel-crud-app",
+  "version": "1.0.0",
+  "description": "Freestyle SAPUI5 Travel CRUD App - OData V4",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "http-proxy-middleware": "^2.0.6"
+  }
+}

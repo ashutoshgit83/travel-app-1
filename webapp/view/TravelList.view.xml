@@ -1,0 +1,87 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    controllerName="travel.crud.controller.TravelList">
+
+    <Page id="travelListPage"
+        title="{i18n>listTitle}"
+        showNavButton="false">
+
+        <headerContent>
+            <Button id="createBtn"
+                text="{i18n>createTravel}"
+                type="Emphasized"
+                icon="sap-icon://add"
+                press=".onCreateTravel"/>
+            <Button id="refreshBtn"
+                icon="sap-icon://refresh"
+                tooltip="Refresh"
+                press=".onRefresh"/>
+        </headerContent>
+
+        <content>
+            <Table id="travelTable"
+                items="{
+                    path: '/Travel',
+                    parameters: {
+                        $count: true,
+                        $orderby: 'TravelID desc',
+                        $filter: 'IsActiveEntity eq true'
+                    },
+                    sorter: { path: 'TravelID', descending: true }
+                }"
+                growing="true"
+                growingThreshold="20"
+                mode="SingleSelectMaster"
+                selectionChange=".onSelectionChange"
+                sticky="ColumnHeaders,HeaderToolbar">
+
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="{i18n>travels}" level="H2"/>
+                        <ToolbarSpacer/>
+                        <SearchField id="searchField"
+                            placeholder="{i18n>searchPlaceholder}"
+                            search=".onSearch"
+                            width="300px"/>
+                        <Button id="deleteBtn"
+                            text="{i18n>delete}"
+                            type="Reject"
+                            icon="sap-icon://delete"
+                            press=".onDeleteTravel"
+                            enabled="{listView>/deleteEnabled}"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+
+                <columns>
+                    <Column width="8em"><Text text="{i18n>travelId}"/></Column>
+                    <Column><Text text="{i18n>customer}"/></Column>
+                    <Column><Text text="{i18n>description}"/></Column>
+                    <Column width="10em"><Text text="{i18n>beginDate}"/></Column>
+                    <Column width="10em"><Text text="{i18n>endDate}"/></Column>
+                    <Column width="10em" hAlign="End"><Text text="{i18n>totalPrice}"/></Column>
+                    <Column width="8em" hAlign="Center"><Text text="{i18n>status}"/></Column>
+                </columns>
+
+                <items>
+                    <ColumnListItem type="Navigation" press=".onItemPress">
+                        <cells>
+                            <ObjectIdentifier title="{TravelID}"/>
+                            <Text text="{CustomerName} ({CustomerID})"/>
+                            <Text text="{Description}"/>
+                            <Text text="{ path: 'BeginDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'medium' } }"/>
+                            <Text text="{ path: 'EndDate', type: 'sap.ui.model.type.Date', formatOptions: { style: 'medium' } }"/>
+                            <ObjectNumber
+                                number="{ path: 'TotalPrice', type: 'sap.ui.model.type.Float', formatOptions: { decimals: 2 } }"
+                                unit="{CurrencyCode}"/>
+                            <ObjectStatus
+                                text="{OverallStatusText}"
+                                state="{= ${OverallStatus} === 'A' ? 'Success' : ${OverallStatus} === 'X' ? 'Error' : 'Warning' }"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>
